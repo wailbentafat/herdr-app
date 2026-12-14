@@ -23,6 +23,8 @@ mod persist;
 mod macos;
 #[cfg(target_os = "macos")]
 mod macos_check;
+#[cfg(target_os = "macos")]
+mod webview;
 mod mods;
 mod native_views;
 mod mod_files;
