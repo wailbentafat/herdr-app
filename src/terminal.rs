@@ -900,7 +900,7 @@ impl TerminalView {
     #[cfg(test)]
     pub fn drawing(&self) -> (String, bool) {
         let g = self.grid.borrow();
-        let rows: Vec<String> = g.painted.iter().map(|(cells, ops, cursor)| {
+        let rows: Vec<String> = g.painted.iter().map(|PaintedRow { cells, ops, cursor }| {
             let text: String = cells.iter().map(|c| c.text.as_str()).collect();
             let ops: Vec<String> = ops.iter().map(|op| match op {
                 RowOp::Bg { from, to, color, selected } => format!("bg {from}..{to} {color:?} {selected}"),
